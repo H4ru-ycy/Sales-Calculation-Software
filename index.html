@@ -455,6 +455,14 @@ body.in-editor .toast{bottom:calc(var(--footer-h) + var(--tab-h,54px) + 16px)}
 .verhist-btn{font-size:12px;font-weight:700;color:var(--muted);padding:8px 6px;
   border-radius:8px;letter-spacing:.02em}
 .verhist-btn:active{background:var(--amber-soft)}
+.supported{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:14px;padding-top:10px;
+  border-top:1px solid var(--line);color:var(--muted);font-size:12px;white-space:nowrap}
+.supported a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;border-radius:10px}
+.supported a:active{background:var(--amber-soft)}
+.supported img{display:block;height:26px;width:auto}
+.supported .lg-d{display:none}
+html[data-theme="dark"] .supported .lg-l,html[data-theme="navy"] .supported .lg-l,html[data-theme="mocha"] .supported .lg-l{display:none}
+html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-d,html[data-theme="mocha"] .supported .lg-d{display:block}
 .changelog{margin:2px 0 4px}
 .cl-item{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
 .cl-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -476,7 +484,7 @@ body.in-editor .toast{bottom:calc(var(--footer-h) + var(--tab-h,54px) + 16px)}
     <button class="hamb" data-menu aria-label="メニューを開く"><span></span><span></span><span></span></button>
   </div>
   <div class="hero">
-    <div class="eyebrow">Ver.2.6</div>
+    <div class="eyebrow">Ver.2.8</div>
     <h2>売上計算ツール</h2>
     <p>ファイルを作って商品を登録。＋と－で数えるだけ。</p>
   </div>
@@ -840,6 +848,6 @@ window.SALESYNC_API = "https://sale-sync.pages.dev/api";
                        disconnect:drop, isActive:active, _config:CONFIG };
 })(window);
 </script>
-<script src="main.js?v=2.6"></script>
+<script src="main.js?v=2.8"></script>
 </body>
 </html>
