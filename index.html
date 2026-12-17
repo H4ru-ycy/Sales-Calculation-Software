@@ -693,6 +693,17 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
   </div>
 
   <div class="panel">
+    <h3>頒布物在庫管理と連動</h3>
+    <p class="u-desc">「頒布物在庫管理」の作品を在庫管理タブに取り込み、会計完了のたびに在庫を減らします。取り置きで減った分も、ここの在庫に反映されます。</p>
+    <div class="ext-status" id="zkStatus">未接続</div>
+    <div id="zkForm">
+      <div class="field"><label for="zkCode">連動コード</label><input id="zkCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="コピーしたコードを貼り付け"></div>
+      <button class="btn btn-primary" id="zkConnect">つなぐ</button>
+    </div>
+    <button class="btn btn-ghost hidden" id="zkOff">連動をやめる</button>
+  </div>
+
+  <div class="panel">
     <h3>外部出力</h3>
     <p class="u-desc">別端末の「外部出力ツール」に、計算中の内容をリアルタイムで表示します。</p>
     <div class="toggle-row">
@@ -904,6 +915,6 @@ window.SALESYNC_API = "https://sale-sync.pages.dev/api";
                        disconnect:drop, isActive:active, _config:CONFIG };
 })(window);
 </script>
-<script src="main.js?v=3.0"></script>
+<script src="main.js?v=3.1"></script>
 </body>
 </html>
