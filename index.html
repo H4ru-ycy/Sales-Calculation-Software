@@ -270,6 +270,15 @@ body.in-editor .toast{bottom:calc(var(--footer-h) + var(--tab-h,54px) + 16px)}
 .invrow .ir-kind{flex:none;font-size:10px;font-weight:900;padding:2px 7px;border-radius:5px}
 .ir-kind.k1{background:var(--amber-soft);color:var(--amber-ink)}
 .ir-kind.k2{background:var(--banner-bg);color:var(--teal)}
+.ir-kind.k4{background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.pk-title .ir-kind{flex:none;font-size:10px;font-weight:900;padding:2px 7px;border-radius:5px}
+.hn-link{display:block;text-align:center;text-decoration:none}
+.pick-list.hn-list{max-height:44vh}
+.pickrow.hn-row{cursor:default}
+.hn-list.keep .hn-new{display:none}
+.hn-check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;font-weight:700;line-height:1.6}
+.hn-check input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--teal)}
+.hn-check small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:4px}
 .ir-kind.k3{background:var(--clay-soft);color:var(--clay)}
 .invrow{cursor:pointer}
 .inv-edit{padding:2px}
@@ -524,7 +533,7 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
     <button class="hamb" data-menu aria-label="メニューを開く"><span></span><span></span><span></span></button>
   </div>
   <div class="hero">
-    <div class="eyebrow">Ver.3.0</div>
+    <div class="eyebrow">Ver.3.2</div>
     <h2>売上計算ツール</h2>
     <p>ファイルを作って商品を登録。＋と－で数えるだけ。</p>
   </div>
@@ -590,6 +599,7 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
         <button type="button" class="seg on" data-kind="">未設定</button>
         <button type="button" class="seg" data-kind="新刊">新刊</button>
         <button type="button" class="seg" data-kind="既刊">既刊</button>
+        <button type="button" class="seg" data-kind="グッズ">グッズ</button>
         <button type="button" class="seg" data-kind="委託">委託</button>
       </div>
     </div>
@@ -609,6 +619,12 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
     <div class="eyebrow">在庫管理</div>
     <h2>在庫管理</h2>
     <p>頒布物を登録して、イベントごとに在庫を管理します。</p>
+  </div>
+
+  <div class="panel">
+    <h3>頒布ノートから取り込む</h3>
+    <p class="u-desc">「頒布ノート」に登録した作品を、値段・種類・在庫数ごとまとめて登録します。</p>
+    <button class="btn btn-primary" id="hnBtn">取り込む</button>
   </div>
 
   <div class="panel">
@@ -632,6 +648,7 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
       <div class="segbtns" id="invKindSeg">
         <button type="button" class="seg on" data-k="新刊">新刊</button>
         <button type="button" class="seg" data-k="既刊">既刊</button>
+        <button type="button" class="seg" data-k="グッズ">グッズ</button>
         <button type="button" class="seg" data-k="委託">委託</button>
       </div>
     </div>
@@ -654,6 +671,7 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
       <button type="button" class="seg on" data-kf="">すべて</button>
       <button type="button" class="seg" data-kf="新刊">新刊</button>
       <button type="button" class="seg" data-kf="既刊">既刊</button>
+      <button type="button" class="seg" data-kf="グッズ">グッズ</button>
       <button type="button" class="seg" data-kf="委託">委託</button>
     </div>
   </div>
@@ -690,17 +708,6 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
     <div style="height:8px"></div>
     <textarea id="bkPasteArea" class="bk-ta" placeholder="コピーしたデータをここに貼り付け" spellcheck="false"></textarea>
     <button class="btn btn-ghost" id="bkPasteBtn">貼り付けたデータを読み込む</button>
-  </div>
-
-  <div class="panel">
-    <h3>頒布物在庫管理と連動</h3>
-    <p class="u-desc">「頒布物在庫管理」の作品を在庫管理タブに取り込み、会計完了のたびに在庫を減らします。取り置きで減った分も、ここの在庫に反映されます。</p>
-    <div class="ext-status" id="zkStatus">未接続</div>
-    <div id="zkForm">
-      <div class="field"><label for="zkCode">連動コード</label><input id="zkCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="コピーしたコードを貼り付け"></div>
-      <button class="btn btn-primary" id="zkConnect">つなぐ</button>
-    </div>
-    <button class="btn btn-ghost hidden" id="zkOff">連動をやめる</button>
   </div>
 
   <div class="panel">
@@ -915,6 +922,6 @@ window.SALESYNC_API = "https://sale-sync.pages.dev/api";
                        disconnect:drop, isActive:active, _config:CONFIG };
 })(window);
 </script>
-<script src="main.js?v=3.1"></script>
+<script src="main.js?v=3.2"></script>
 </body>
 </html>
