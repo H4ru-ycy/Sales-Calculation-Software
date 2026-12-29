@@ -791,7 +791,7 @@ function menuTheme(){
     opts + '<div class="note">選んだモードは保存され、次に開いたときも同じ表示になります。</div>', true);
 }
 /* 使い方の動画。押すまではYouTubeにつながない（押せないときは、リンクとしてYouTubeが開く） */
-var GUIDE_VIDEO = "https://youtu.be/S0UlKzQiKec";
+var GUIDE_VIDEO = "https://youtu.be/AEaZEiEKsnw";
 document.addEventListener("click", function(e){
   var a = e.target.closest("[data-gvideo]"); if(!a) return;
   e.preventDefault();
