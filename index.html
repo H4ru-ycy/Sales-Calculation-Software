@@ -470,6 +470,11 @@ body.nt-editing.nt-wide #ntPanel > .chips{display:none}
   display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
 .sheet-ver{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.14em;margin-top:22px}
 
+.gvideo{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;overflow:hidden;background:#12211E}
+.gvideo img{display:block;width:100%;height:100%;object-fit:cover}
+.gvideo span{position:absolute;left:10px;bottom:6px;background:#0F6D63;color:#fff;font-weight:900;font-size:13.5px;line-height:1.4;border-radius:9px;padding:8px 14px 8px 33px}
+.gvideo span::before{content:"";position:absolute;left:14px;top:50%;margin-top:-6px;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#fff}
+.gvideo-sub{font-size:12px;line-height:1.7;color:var(--muted);margin:8px 0 14px}.gvideo-sub a{color:inherit}
 .howto{counter-reset:s;list-style:none;margin:0;padding:0}
 .howto li{background:var(--card);border-radius:12px;padding:14px 14px 14px 48px;
   margin-bottom:10px;box-shadow:var(--shadow);position:relative;font-size:14px;line-height:1.7}
@@ -929,6 +934,6 @@ window.SALESYNC_API = "https://sale-sync.pages.dev/api";
                        disconnect:drop, isActive:active, _config:CONFIG };
 })(window);
 </script>
-<script src="main.js?v=3.3"></script>
+<script src="main.js?v=3.3.1"></script>
 </body>
 </html>

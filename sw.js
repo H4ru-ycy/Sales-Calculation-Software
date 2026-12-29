@@ -1,6 +1,6 @@
 // 圏外でも開けるようにする。通信できるときは必ず新しいものを使う。main.js の ?v= を上げたら、ここの番号もそろえる
-const NAME = "uriage-3.3";
-const FILES = ["./", "main.js?v=3.3"];
+const NAME = "uriage-3.3.1";
+const FILES = ["./", "main.js?v=3.3.1"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n !== NAME).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

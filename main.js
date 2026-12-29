@@ -651,7 +651,8 @@ function menuHistory(){
       "複数の端末で会計しても、在庫と全体の売上が同じに。圏外でも会計でき、つながったときに自動で送信",
       "同期しているファイルでは、済んだ会計を「会計の記録」から取り消せるように",
       "一度開いておけば、圏外でもこのツールを開けるように",
-      "在庫管理で頒布物を削除するとき、確認の画面が後ろに隠れて押せない不具合を修正"
+      "在庫管理で頒布物を削除するとき、確認の画面が後ろに隠れて押せない不具合を修正",
+      "メニューの「使い方」に、説明動画を追加"
     ]],
     ["Ver.3.2", "", [
       "「頒布ノート」の在庫を取り込めるように。作品名・値段・種類・在庫数をまとめて在庫管理に登録（2回目からは同じ作品を更新）",
@@ -789,9 +790,24 @@ function menuTheme(){
   sheet("表示モード",
     opts + '<div class="note">選んだモードは保存され、次に開いたときも同じ表示になります。</div>', true);
 }
+/* 使い方の動画。押すまではYouTubeにつながない（押せないときは、リンクとしてYouTubeが開く） */
+var GUIDE_VIDEO = "https://youtu.be/S0UlKzQiKec";
+document.addEventListener("click", function(e){
+  var a = e.target.closest("[data-gvideo]"); if(!a) return;
+  e.preventDefault();
+  if(navigator.onLine === false){ toast("圏外です。電波のあるところで再生してください"); return; }
+  var f = document.createElement("iframe");
+  f.className = "gvideo"; f.title = "「売上計算ツール」使い方ガイド";
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  f.src = "https://www.youtube-nocookie.com/embed/" + GUIDE_VIDEO.split("/").pop() + "?autoplay=1&playsinline=1&rel=0";
+  a.replaceWith(f);
+});
 function menuHelp(){
   sheet("使い方",
-    '<div class="note" style="margin-top:0"><b>おすすめの手順</b>'+
+    '<a class="gvideo" data-gvideo href="'+GUIDE_VIDEO+'" target="_blank" rel="noopener"><img src="guide-video.jpg" alt="" width="1000" height="563"><span>動画で見る（3分34秒）</span></a>'+
+    '<p class="gvideo-sub">音声と字幕があります。再生すると、YouTubeにつながります。<a href="'+GUIDE_VIDEO+'" target="_blank" rel="noopener">YouTubeで開く</a></p>'+
+    '<div class="note"><b>おすすめの手順</b>'+
       'ファイルを作ったら、まず先に在庫（頒布物）をすべて登録してから数え始めるとスムーズです。'+
       'イベント中に慌てて登録せずに済みます。</div>'+
     '<ol class="howto" style="margin-top:10px">'+
