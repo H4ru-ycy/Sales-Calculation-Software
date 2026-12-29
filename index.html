@@ -218,7 +218,7 @@ input{font-family:inherit;font-size:16px}
 .footer.locked .finish{background:rgba(255,255,255,.16);color:var(--bar-fg)}
 
 /* ---------- dialog ---------- */
-.scrim{position:fixed;inset:0;background:rgba(18,33,30,.55);z-index:60;
+.scrim{position:fixed;inset:0;background:rgba(18,33,30,.55);z-index:80;
   display:flex;align-items:center;justify-content:center;padding:20px}
 .dialog{background:var(--card);border-radius:16px;padding:22px;max-width:400px;width:100%}
 .dialog h4{margin:0 0 10px;font-size:19px;font-weight:900}
@@ -232,7 +232,7 @@ input{font-family:inherit;font-size:16px}
   font-size:13px;font-weight:700;margin:14px 0 4px;display:flex;gap:8px;align-items:center}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--footer-h) + 20px);
   background:var(--strong-bg);color:var(--strong-fg);padding:11px 18px;border-radius:22px;font-size:13px;font-weight:700;
-  z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+  z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 .hidden{display:none !important}
 
@@ -273,12 +273,15 @@ body.in-editor .toast{bottom:calc(var(--footer-h) + var(--tab-h,54px) + 16px)}
 .ir-kind.k4{background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .pk-title .ir-kind{flex:none;font-size:10px;font-weight:900;padding:2px 7px;border-radius:5px}
 .hn-link{display:block;text-align:center;text-decoration:none}
-.pick-list.hn-list{max-height:44vh}
 .pickrow.hn-row{cursor:default}
-.hn-list.keep .hn-new{display:none}
-.hn-check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;font-weight:700;line-height:1.6}
-.hn-check input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--teal)}
-.hn-check small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:4px}
+.hn-top{font-size:14px;margin-bottom:10px;overflow-wrap:anywhere}
+#hnBar .ext-status{margin-bottom:10px;line-height:1.6}
+.hn-sum{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700}
+.hn-sum b{font-size:22px}
+.hn-sub{font-size:12px;color:var(--muted);text-align:right}
+.hn-acts{display:flex;gap:8px;margin-top:12px}
+.hn-acts .btn{flex:1;padding:11px 6px;font-size:14px}
+.btn.hn-x{flex:none;width:auto;padding:9px 12px;font-size:13px}
 .ir-kind.k3{background:var(--clay-soft);color:var(--clay)}
 .invrow{cursor:pointer}
 .inv-edit{padding:2px}
@@ -533,7 +536,7 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
     <button class="hamb" data-menu aria-label="メニューを開く"><span></span><span></span><span></span></button>
   </div>
   <div class="hero">
-    <div class="eyebrow">Ver.3.2</div>
+    <div class="eyebrow">Ver.3.3</div>
     <h2>売上計算ツール</h2>
     <p>ファイルを作って商品を登録。＋と－で数えるだけ。</p>
   </div>
@@ -568,8 +571,9 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
 
   <div id="lockBanner" class="banner hidden">🔒 このファイルは記録済みです。編集はできません。</div>
 
+  <div id="hnBar" class="panel hidden" style="margin-top:16px"></div>
+
   <div id="addPanel" class="panel" style="margin-top:16px">
-    <h3>商品を追加</h3>
     <div class="rec-box" id="recBox">
       <div class="rec-info">
         <div class="rec-title" id="recTitle">時刻の記録：未開始</div>
@@ -577,6 +581,8 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
       </div>
       <button type="button" class="rec-btn" id="recStartBtn">▶ 開始</button>
     </div>
+    <div id="hnAdd">
+    <h3>商品を追加</h3>
     <button class="btn btn-primary" id="importInvBtn" style="margin-bottom:14px">📦 在庫管理から選んで追加</button>
     <div class="import-note">在庫管理タブで登録した頒布物を取り込めます。下のフォームから手入力もできます。</div>
     <div class="field">
@@ -604,6 +610,7 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
       </div>
     </div>
     <button class="btn btn-ghost" id="addItemBtn">リストに追加</button>
+    </div>
   </div>
 
   <div class="sectionhead"><h3>商品リスト</h3><span>タップすると計算できます</span></div>
@@ -622,9 +629,9 @@ html[data-theme="dark"] .supported .lg-d,html[data-theme="navy"] .supported .lg-
   </div>
 
   <div class="panel">
-    <h3>頒布ノートから取り込む</h3>
-    <p class="u-desc">「頒布ノート」に登録した作品を、値段・種類・在庫数ごとまとめて登録します。</p>
-    <button class="btn btn-primary" id="hnBtn">取り込む</button>
+    <h3>頒布ノートと同期</h3>
+    <p class="u-desc">「頒布ノート」の作品と在庫が自動で入り、会計をするたびに、頒布ノートの在庫と売上に反映されます。</p>
+    <button class="btn btn-primary" id="hnBtn">頒布ノートとつなぐ</button>
   </div>
 
   <div class="panel">
@@ -922,6 +929,6 @@ window.SALESYNC_API = "https://sale-sync.pages.dev/api";
                        disconnect:drop, isActive:active, _config:CONFIG };
 })(window);
 </script>
-<script src="main.js?v=3.2"></script>
+<script src="main.js?v=3.3"></script>
 </body>
 </html>
